@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline click-through prototype for an AI-powered content generation workflow.">
+  <title>Fieldnote Content Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#main-content" aria-label="Fieldnote Content Studio home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>
+        <strong>Fieldnote</strong>
+        <small>Content Studio</small>
+      </span>
+    </a>
+    <div class="offline-badge">
+      <span aria-hidden="true"></span>
+      Offline prototype
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">One brief. One complete content package.</p>
+        <h1 id="hero-title">Topic in. <em>Article + image</em> out.</h1>
+        <p class="hero-intro">
+          Turn a simple idea into a polished 500-800 word draft and a matching editorial visual.
+          Explore a bundled sample or create a simulated package entirely on this device.
+        </p>
+
+        <div class="editor-card">
+          <form id="generator-form" novalidate>
+            <div class="field-group">
+              <div class="label-row">
+                <label for="topic">What should we create?</label>
+                <span id="topic-hint">Up to 100 characters</span>
+              </div>
+              <input
+                id="topic"
+                name="topic"
+                type="text"
+                maxlength="100"
+                autocomplete="off"
+                aria-describedby="topic-hint form-error"
+                placeholder="e.g. Building a more walkable neighbourhood"
+              >
+            </div>
+
+            <fieldset>
+              <legend>Choose a content format</legend>
+              <div class="format-grid">
+                <label class="format-option">
+                  <input type="radio" name="format" value="Article" checked>
+                  <span>
+                    <strong>Article</strong>
+                    <small>Balanced overview</small>
+                  </span>
+                </label>
+                <label class="format-option">
+                  <input type="radio" name="format" value="Guide">
+                  <span>
+                    <strong>Guide</strong>
+                    <small>Practical steps</small>
+                  </span>
+                </label>
+                <label class="format-option">
+                  <input type="radio" name="format" value="Opinion">
+                  <span>
+                    <strong>Opinion</strong>
+                    <small>Clear point of view</small>
+                  </span>
+                </label>
+                <label class="format-option">
+                  <input type="radio" name="format" value="Trend Analysis">
+                  <span>
+                    <strong>Trend Analysis</strong>
+                    <small>Signals and outlook</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="examples" aria-labelledby="example-label">
+              <p id="example-label">Or start with a complete local sample</p>
+              <div class="chip-row">
+                <button
+                  type="button"
+                  class="topic-chip"
+                  data-topic="How Small Businesses Can Use AI Responsibly"
+                  data-format="Guide"
+                >
+                  Responsible AI
+                </button>
+                <button
+                  type="button"
+                  class="topic-chip"
+                  data-topic="The Future of Urban Gardening"
+                  data-format="Trend Analysis"
+                >
+                  Urban gardening
+                </button>
+                <button
+                  type="button"
+                  class="topic-chip"
+                  data-topic="Why a Digital Detox Matters"
+                  data-format="Opinion"
+                >
+                  Digital detox
+                </button>
+              </div>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <button id="generate-button" class="primary-button" type="submit">
+              <span>Generate content package</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+            <p class="local-note">
+              Runs locally for this demo. No sign-in, API key, or internet connection required.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <aside class="package-preview" aria-label="Example content package preview">
+        <div class="preview-label">
+          <span>Package preview</span>
+          <span>01 / 02</span>
+        </div>
+        <div class="preview-art" aria-hidden="true">
+          <div class="preview-sun"></div>
+          <div class="preview-line line-one"></div>
+          <div class="preview-line line-two"></div>
+          <div class="preview-leaf leaf-one"></div>
+          <div class="preview-leaf leaf-two"></div>
+          <span>IDEA</span>
+        </div>
+        <div class="preview-sheet">
+          <span class="sheet-kicker">Editorial package</span>
+          <h2>Clear thinking, ready to share.</h2>
+          <div class="sheet-rule"></div>
+          <p>Structured copy</p>
+          <p>Original visual</p>
+          <p>Ready-to-download files</p>
+        </div>
+        <div class="preview-stamp" aria-hidden="true">500-800<br>WORDS</div>
+      </aside>
+    </section>
+
+    <section id="progress-view" class="progress-view" aria-labelledby="progress-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Content workflow</p>
+          <h2 id="progress-title">Building your package</h2>
+        </div>
+        <button id="cancel-button" class="text-button" type="button">Cancel</button>
+      </div>
+      <p id="status-live" class="status-live" role="status" aria-live="polite">
+        Preparing the workflow.
+      </p>
+      <div class="progress-track" aria-hidden="true">
+        <span id="progress-bar"></span>
+      </div>
+      <ol class="progress-steps">
+        <li data-step="0">
+          <span class="step-index">01</span>
+          <span><strong>Writing</strong><small>Shaping the draft</small></span>
+          <span class="step-state" aria-hidden="true">Queued</span>
+        </li>
+        <li data-step="1">
+          <span class="step-index">02</span>
+          <span><strong>Checking 500-800 words</strong><small>Confirming the brief</small></span>
+          <span class="step-state" aria-hidden="true">Queued</span>
+        </li>
+        <li data-step="2">
+          <span class="step-index">03</span>
+          <span><strong>Creating visual</strong><small>Matching the editorial direction</small></span>
+          <span class="step-state" aria-hidden="true">Queued</span>
+        </li>
+        <li data-step="3">
+          <span class="step-index">04</span>
+          <span><strong>Packaging downloads</strong><small>Preparing Markdown and PNG</small></span>
+          <span class="step-state" aria-hidden="true">Queued</span>
+        </li>
+      </ol>
+    </section>
+
+    <section id="result-view" class="result-view" aria-labelledby="result-title" hidden>
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Content package ready</p>
+          <h2 id="result-title"></h2>
+        </div>
+        <button id="reset-button" class="secondary-button" type="button">Try another topic</button>
+      </div>
+
+      <div class="result-meta" aria-label="Package details">
+        <span id="result-format"></span>
+        <span id="result-word-count" class="compliance-badge"></span>
+        <span id="result-variation"></span>
+      </div>
+
+      <p id="prototype-note" class="prototype-note"></p>
+
+      <div class="result-layout">
+        <article class="article-panel" aria-label="Generated article">
+          <div id="article-body" class="article-body"></div>
+        </article>
+
+        <aside class="visual-panel">
+          <figure>
+            <div class="image-frame">
+              <img id="result-image" alt="">
+            </div>
+            <figcaption id="image-caption"></figcaption>
+          </figure>
+
+          <div class="download-card">
+            <p>Package files</p>
+            <a id="article-download" class="download-button" href="#" download>
+              <span>
+                <strong>Article</strong>
+                <small>Markdown file</small>
+              </span>
+              <span aria-hidden="true">.MD</span>
+            </a>
+            <a id="image-download" class="download-button" href="#" download>
+              <span>
+                <strong>Visual</strong>
+                <small>PNG image</small>
+              </span>
+              <span aria-hidden="true">.PNG</span>
+            </a>
+            <p id="download-message" class="download-message" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-it-works" aria-labelledby="how-title">
+      <div class="how-intro">
+        <p class="eyebrow">A simple, reviewable workflow</p>
+        <h2 id="how-title">How it works</h2>
+        <p>
+          This static prototype uses bundled samples and simulated custom content. The submitted
+          Streamlit app in <code>ai_content_generator/app.py</code> connects these same stages to
+          the AI API.
+        </p>
+      </div>
+      <ol class="workflow-list">
+        <li><span>01</span><strong>Brief</strong><small>Enter one focused topic.</small></li>
+        <li><span>02</span><strong>Write</strong><small>Shape the selected format.</small></li>
+        <li><span>03</span><strong>Check</strong><small>Verify the 500-800 word range.</small></li>
+        <li><span>04</span><strong>Visualize</strong><small>Create a matching image.</small></li>
+        <li><span>05</span><strong>Package</strong><small>Prepare Markdown and PNG files.</small></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fieldnote Content Studio <span aria-hidden="true">/</span> Offline submission prototype</p>
+    <p>Keep confidential or personal information out of demo topics.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
